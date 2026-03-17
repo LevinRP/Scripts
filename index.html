@@ -1,0 +1,2143 @@
+  <!DOCTYPE html>
+  <html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexusDesignes – Individuelle Webseiten</title>
+    <meta name="description" content="NexusDesignes erstellt für dich chillige, moderne Webseiten zwischen 10–15 €. Wähle ein fertiges Design oder eine individuelle Website nach deinem Geschmack." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+      :root {
+        --bg-main: #020617;
+        --bg-alt: #020617;
+        --accent: #f472b6;
+        --accent-soft: rgba(244, 114, 182, 0.18);
+        --accent-2: #38bdf8;
+        --accent-2-soft: rgba(56, 189, 248, 0.18);
+        --text-main: #f9fafb;
+        --text-muted: #9ca3af;
+        --border-subtle: rgba(148, 163, 184, 0.3);
+        --radius-xl: 24px;
+        --glass: rgba(15, 23, 42, 0.75);
+        --shadow-soft: 0 18px 60px rgba(15, 23, 42, 0.9);
+        --gradient-hero:
+          radial-gradient(circle at top left, rgba(56, 189, 248, 0.45) 0, transparent 55%),
+          radial-gradient(circle at top right, rgba(244, 114, 182, 0.55) 0, transparent 55%),
+          radial-gradient(circle at bottom, rgba(129, 140, 248, 0.45) 0, transparent 55%);
+        --transition-fast: 180ms ease-out;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at top, #0f172a 0, #020617 40%, #020617 75%, #000 100%);
+        color: var(--text-main);
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .noise {
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        opacity: 0.08;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='noStitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.65'/%3E%3C/svg%3E");
+        mix-blend-mode: soft-light;
+        z-index: 0;
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px 16px 64px;
+      }
+
+      @media (min-width: 768px) {
+        main {
+          padding: 32px 24px 80px;
+        }
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 14px 18px;
+        margin-bottom: 32px;
+        border-radius: 999px;
+        background:
+          radial-gradient(circle at top left, rgba(56, 189, 248, 0.24), transparent 55%),
+          radial-gradient(circle at top right, rgba(244, 114, 182, 0.26), transparent 55%),
+          rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        box-shadow: 0 18px 60px rgba(15, 23, 42, 0.9);
+        backdrop-filter: blur(24px);
+        position: sticky;
+        top: 16px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        background: conic-gradient(from 160deg, #38bdf8, #f472b6, #a855f7, #38bdf8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 30px rgba(56, 189, 248, 0.9);
+      }
+
+      .logo-mark span {
+        font-size: 18px;
+        font-weight: 700;
+        color: #020617;
+      }
+
+      .logo-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .logo-title {
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      .logo-subtitle {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 13px;
+      }
+
+      nav a {
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: color var(--transition-fast), opacity var(--transition-fast);
+        cursor: pointer;
+      }
+
+      nav a:hover {
+        color: var(--text-main);
+        opacity: 1;
+      }
+
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 13px;
+        border-radius: 999px;
+        border: 1px solid rgba(236, 72, 153, 0.75);
+        background: radial-gradient(circle at top left, rgba(236, 72, 153, 0.4), transparent 65%), rgba(15, 23, 42, 0.9);
+        color: #fdf2f8;
+        font-size: 12px;
+        font-weight: 500;
+        box-shadow: 0 14px 40px rgba(22, 163, 74, 0.55);
+        text-decoration: none;
+        transition: transform 140ms ease-out, box-shadow 140ms ease-out, background 140ms ease-out;
+        white-space: nowrap;
+      }
+
+      .nav-cta span {
+        font-size: 17px;
+      }
+
+      .nav-cta:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 22px 50px rgba(34, 197, 94, 0.8);
+        background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.4), transparent 65%), rgba(15, 23, 42, 0.92);
+      }
+
+      @media (max-width: 640px) {
+        header {
+          padding-inline: 14px;
+        }
+
+        nav a:nth-child(1),
+        nav a:nth-child(2) {
+          display: none;
+        }
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr);
+        gap: 32px;
+        margin-top: 40px;
+        margin-bottom: 40px;
+      }
+
+      @media (min-width: 900px) {
+        .hero {
+          grid-template-columns: minmax(0, 3fr) minmax(0, 2.6fr);
+          align-items: center;
+        }
+      }
+
+      .hero-copy {
+        padding: 26px 26px 28px;
+        border-radius: var(--radius-xl);
+        background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.92)), var(--gradient-hero);
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        box-shadow: var(--shadow-soft);
+        backdrop-filter: blur(26px);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-copy::before {
+        content: "";
+        position: absolute;
+        inset: -120px;
+        background:
+          radial-gradient(circle at 0% 0%, rgba(129, 140, 248, 0.24), transparent 60%),
+          radial-gradient(circle at 100% 15%, rgba(45, 212, 191, 0.22), transparent 60%),
+          radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.2), transparent 55%);
+        opacity: 0.7;
+        mix-blend-mode: screen;
+        pointer-events: none;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 10px 4px 3px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.6);
+        background: rgba(15, 23, 42, 0.9);
+        margin-bottom: 18px;
+      }
+
+      .pill-dot {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        background: conic-gradient(from 190deg, #ec4899, #38bdf8, #a855f7, #ec4899);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 22px rgba(236, 72, 153, 0.7);
+        color: #020617;
+        font-size: 16px;
+      }
+
+      .pill-text {
+        font-size: 12px;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .pill-badge {
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(236, 72, 153, 0.14);
+        color: #f9a8d4;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      .hero-title {
+        font-size: clamp(2rem, 4vw, 2.75rem);
+        line-height: 1.08;
+        letter-spacing: 0.02em;
+        margin-bottom: 10px;
+      }
+
+      .hero-title span {
+        background: linear-gradient(120deg, #f9a8d4, #38bdf8, #a5b4fc);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-subtitle {
+        color: var(--text-muted);
+        font-size: 14px;
+        max-width: 460px;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .hero-subtitle strong {
+        color: #e5e7eb;
+        font-weight: 500;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(236, 72, 153, 0.95);
+        background:
+          radial-gradient(circle at 0% 0%, rgba(236, 72, 153, 0.55), transparent 60%),
+          linear-gradient(135deg, #ec4899, #38bdf8);
+        color: #e5e7eb;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 0 18px 55px rgba(236, 72, 153, 0.9);
+        transition: transform 140ms ease-out, box-shadow 160ms ease-out, filter 140ms ease-out;
+      }
+
+      .btn-primary span {
+        font-size: 16px;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px) scale(1.01);
+        box-shadow: 0 24px 65px rgba(79, 70, 229, 0.95);
+        filter: brightness(1.05);
+      }
+
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 15px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.55);
+        background: rgba(15, 23, 42, 0.72);
+        color: var(--text-main);
+        font-size: 13px;
+        font-weight: 400;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+      }
+
+      .btn-ghost span {
+        font-size: 18px;
+        opacity: 0.9;
+      }
+
+      .btn-ghost:hover {
+        background: rgba(15, 23, 42, 0.95);
+        transform: translateY(-1px);
+        border-color: rgba(148, 163, 184, 0.9);
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .hero-meta-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.92);
+        border: 1px solid rgba(75, 85, 99, 0.9);
+      }
+
+      .hero-meta-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #22c55e;
+        box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.3);
+      }
+
+      .hero-meta-badge {
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(37, 99, 235, 0.15);
+        color: #bfdbfe;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 10px;
+      }
+
+      .hero-gallery {
+        position: relative;
+        display: none;
+      }
+
+      @media (min-width: 900px) {
+        .hero-gallery {
+          display: block;
+        }
+      }
+
+      .hero-card {
+        position: relative;
+        padding: 20px 20px 18px;
+        border-radius: 20px;
+        background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.9));
+        border: 1px solid rgba(148, 163, 184, 0.6);
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+      }
+
+      .hero-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+
+      .hero-card-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: #e5e7eb;
+      }
+
+      .hero-card-pill {
+        font-size: 11px;
+        color: #a5b4fc;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(129, 140, 248, 0.7);
+        background: rgba(15, 23, 42, 0.95);
+      }
+
+      .mock-server {
+        border-radius: 14px;
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        overflow: hidden;
+        background: radial-gradient(circle at top, #020617, #020617);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin-bottom: 12px;
+      }
+
+      .mock-server-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7px 10px;
+        background: linear-gradient(to right, #020617, #020617);
+        border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+      }
+
+      .mock-dots {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .mock-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #374151;
+      }
+
+      .mock-dot:nth-child(1) {
+        background: #f97373;
+      }
+
+      .mock-dot:nth-child(2) {
+        background: #fbbf24;
+      }
+
+      .mock-dot:nth-child(3) {
+        background: #4ade80;
+      }
+
+      .mock-server-title {
+        font-size: 11px;
+        color: #9ca3af;
+      }
+
+      .mock-server-badge {
+        font-size: 10px;
+        color: #22c55e;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .mock-server-body {
+        display: grid;
+        grid-template-columns: 110px minmax(0, 1fr);
+        min-height: 140px;
+      }
+
+      .mock-channels {
+        background: #020617;
+        border-right: 1px solid rgba(31, 41, 55, 1);
+        padding: 8px 6px 10px;
+        font-size: 10px;
+        color: #9ca3af;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .mock-channel-group {
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 9px;
+        color: #6b7280;
+        margin-bottom: 1px;
+      }
+
+      .mock-channel {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 4px;
+        border-radius: 6px;
+        transition: background 140ms ease-out;
+        cursor: default;
+      }
+
+      .mock-channel.active {
+        background: rgba(55, 65, 81, 0.75);
+        color: #e5e7eb;
+      }
+
+      .mock-channel-icon {
+        width: 14px;
+        text-align: center;
+        opacity: 0.8;
+      }
+
+      .mock-channel-name {
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .mock-badge {
+        font-size: 8px;
+        padding: 2px 5px;
+        border-radius: 999px;
+        background: rgba(79, 70, 229, 0.25);
+        color: #c7d2fe;
+      }
+
+      .mock-chat {
+        padding: 9px 10px 10px;
+        background: radial-gradient(circle at top, #020617, #020617);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 11px;
+      }
+
+      .mock-message {
+        display: grid;
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 6px;
+      }
+
+      .mock-avatar {
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #ec4899, #38bdf8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        color: #e5e7eb;
+      }
+
+      .mock-message-content {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+
+      .mock-user {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+      }
+
+      .mock-username {
+        font-size: 10px;
+        font-weight: 500;
+      }
+
+      .mock-tag {
+        font-size: 9px;
+        color: #6b7280;
+      }
+
+      .mock-role {
+        font-size: 9px;
+        color: #22c55e;
+      }
+
+      .mock-text {
+        font-size: 10px;
+        color: #d1d5db;
+      }
+
+      .mock-text span {
+        color: #a5b4fc;
+      }
+
+      .mock-highlight {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 7px;
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.18);
+        color: #dcfce7;
+        font-size: 9px;
+        margin-top: 2px;
+      }
+
+      .hero-card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 10px;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      .hero-card-footer strong {
+        color: #e5e7eb;
+        font-weight: 500;
+      }
+
+      .hero-floating {
+        position: absolute;
+        inset: auto auto -18px 40%;
+        width: 180px;
+        padding: 10px 11px;
+        border-radius: 16px;
+        background: rgba(15, 23, 42, 0.96);
+        border: 1px solid rgba(148, 163, 184, 0.7);
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.96);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 10px;
+      }
+
+      .hero-floating-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .hero-floating-title span {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: #9ca3af;
+      }
+
+      .hero-floating-price {
+        font-size: 13px;
+        font-weight: 600;
+        color: #e5e7eb;
+      }
+
+      .hero-floating-tag {
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.15);
+        color: #bbf7d0;
+      }
+
+      .hero-floating-line {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(to right, transparent, rgba(148, 163, 184, 0.7), transparent);
+        margin: 2px 0;
+      }
+
+      .hero-floating-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #9ca3af;
+      }
+
+      .hero-floating-row strong {
+        color: #e5e7eb;
+        font-weight: 500;
+      }
+
+      .hero-floating-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #22c55e;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.35);
+      }
+
+      section {
+        margin-bottom: 40px;
+      }
+
+      .section-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 18px;
+        gap: 10px;
+      }
+
+      .section-title {
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .section-subtitle {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .badge {
+        font-size: 11px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.4);
+        background: rgba(15, 23, 42, 0.9);
+        color: var(--text-muted);
+      }
+
+      .badge-accent {
+        border-color: rgba(129, 140, 248, 0.8);
+        color: #c7d2fe;
+        background: rgba(15, 23, 42, 0.9);
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      @media (min-width: 640px) {
+        .product-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .product-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .product-card {
+        position: relative;
+        padding: 16px 14px 14px;
+        border-radius: 18px;
+        border: 1px solid rgba(51, 65, 85, 0.9);
+        background:
+          radial-gradient(circle at top left, rgba(56, 189, 248, 0.25), transparent 60%),
+          radial-gradient(circle at bottom right, rgba(244, 114, 182, 0.25), transparent 60%),
+          #020617;
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.95);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .product-tag {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        font-size: 10px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.15);
+        color: #bbf7d0;
+        border: 1px solid rgba(34, 197, 94, 0.6);
+      }
+
+      .product-name {
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      .product-desc {
+        font-size: 12px;
+        color: var(--text-muted);
+        line-height: 1.55;
+        min-height: 40px;
+      }
+
+      .product-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 10px;
+        color: var(--text-muted);
+      }
+
+      .product-meta span {
+        padding: 3px 7px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(55, 65, 81, 1);
+      }
+
+      .product-price-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 4px;
+        font-size: 12px;
+      }
+
+      .product-price {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .product-price-main {
+        font-size: 17px;
+        font-weight: 600;
+      }
+
+      .product-price-note {
+        font-size: 10px;
+        color: var(--text-muted);
+      }
+
+      .product-btn {
+        margin-left: 6px;
+        padding: 7px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.7);
+        background: rgba(15, 23, 42, 0.9);
+        color: #e5e7eb;
+        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+      }
+
+      .product-btn span {
+        font-size: 14px;
+      }
+
+      .product-btn:hover {
+        background: rgba(15, 23, 42, 1);
+        transform: translateY(-1px);
+        border-color: rgba(191, 219, 254, 0.9);
+      }
+
+      .product-footer {
+        margin-top: 4px;
+        font-size: 10px;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .product-mini-pill {
+        padding: 2px 6px;
+        border-radius: 999px;
+        background: rgba(37, 99, 235, 0.22);
+        color: #bfdbfe;
+        font-size: 9px;
+      }
+
+      .how-it-works {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 18px;
+        align-items: flex-start;
+      }
+
+      @media (max-width: 768px) {
+        .how-it-works {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+
+      .steps {
+        padding: 16px 16px 14px;
+        border-radius: 18px;
+        border: 1px solid rgba(55, 65, 81, 1);
+        background: rgba(15, 23, 42, 0.96);
+        box-shadow: 0 16px 40px rgba(15, 23, 42, 0.95);
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 10px;
+        align-items: flex-start;
+        padding: 8px 0;
+      }
+
+      .step-index {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        color: #9ca3af;
+        background: rgba(15, 23, 42, 0.9);
+      }
+
+      .step-content {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .step-title {
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .step-desc {
+        font-size: 11px;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      .step-note {
+        margin-top: 4px;
+        padding: 6px 8px;
+        border-radius: 10px;
+        background: rgba(37, 99, 235, 0.12);
+        color: #bfdbfe;
+        font-size: 10px;
+      }
+
+      .contact-card {
+        padding: 14px 14px 13px;
+        border-radius: 18px;
+        border: 1px solid rgba(37, 99, 235, 0.7);
+        background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.4), transparent 65%), rgba(15, 23, 42, 0.96);
+        box-shadow: 0 18px 45px rgba(37, 99, 235, 0.65);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .contact-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: #9ca3af;
+      }
+
+      .contact-main {
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .contact-text {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .contact-chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .contact-chip {
+        padding: 4px 8px;
+        border-radius: 999px;
+        border: 1px dashed rgba(191, 219, 254, 0.8);
+        color: #dbeafe;
+        font-size: 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .contact-chip span {
+        font-size: 16px;
+      }
+
+      .contact-badge {
+        font-size: 10px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(34, 197, 94, 0.15);
+        color: #bbf7d0;
+        align-self: flex-start;
+      }
+
+      .faq-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        font-size: 11px;
+      }
+
+      @media (min-width: 768px) {
+        .faq-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .faq-item {
+        padding: 10px 11px 9px;
+        border-radius: 14px;
+        border: 1px solid rgba(55, 65, 81, 1);
+        background: rgba(15, 23, 42, 0.9);
+      }
+
+      .faq-q {
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 3px;
+      }
+
+      .faq-a {
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      footer {
+        border-top: 1px solid rgba(31, 41, 55, 1);
+        padding-top: 14px;
+        margin-top: 16px;
+        font-size: 11px;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .footer-links a {
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: color var(--transition-fast);
+        font-size: 11px;
+      }
+
+      .footer-links a:hover {
+        color: var(--text-main);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .auth-wrapper {
+        margin-top: 40px;
+        margin-bottom: 40px;
+      }
+
+      .auth-card {
+        padding: 26px 22px 22px;
+        border-radius: var(--radius-xl);
+        background: radial-gradient(circle at top left, rgba(236, 72, 153, 0.18), transparent 60%), rgba(15, 23, 42, 0.96);
+        border: 1px solid rgba(148, 163, 184, 0.45);
+        box-shadow: var(--shadow-soft);
+        backdrop-filter: blur(26px);
+        max-width: 520px;
+        margin-inline: auto;
+      }
+
+      .auth-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .auth-brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .auth-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      .auth-subtitle {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-bottom: 14px;
+      }
+
+      .auth-tabs {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(55, 65, 81, 1);
+        margin-bottom: 14px;
+        gap: 3px;
+      }
+
+      .auth-tab {
+        border: none;
+        border-radius: 999px;
+        padding: 6px 16px;
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 12px;
+        cursor: pointer;
+        transition: background var(--transition-fast), color var(--transition-fast);
+      }
+
+      .auth-tab.active {
+        background: linear-gradient(135deg, #ec4899, #38bdf8);
+        color: #f9fafb;
+      }
+
+      .auth-forms {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .auth-form {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .auth-row {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .auth-label {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .auth-input {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(55, 65, 81, 1);
+        background: rgba(15, 23, 42, 0.98);
+        color: var(--text-main);
+        font-size: 12px;
+        outline: none;
+        transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+      }
+
+      .auth-input:focus {
+        border-color: rgba(129, 140, 248, 0.9);
+        box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.9);
+        background: rgba(15, 23, 42, 1);
+      }
+
+      .auth-hint {
+        font-size: 10px;
+        color: var(--text-muted);
+      }
+
+      .auth-error {
+        font-size: 11px;
+        color: #fecaca;
+        background: rgba(127, 29, 29, 0.55);
+        border-radius: 10px;
+        padding: 6px 8px;
+        border: 1px solid rgba(248, 113, 113, 0.7);
+        margin-top: 4px;
+        display: none;
+      }
+
+      .auth-error.visible {
+        display: block;
+      }
+
+      .auth-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 4px;
+      }
+
+      .auth-submit {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(236, 72, 153, 0.95);
+        background:
+          radial-gradient(circle at 0% 0%, rgba(236, 72, 153, 0.45), transparent 60%),
+          linear-gradient(135deg, #ec4899, #38bdf8);
+        color: #f9fafb;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 16px 45px rgba(236, 72, 153, 0.8);
+        transition: transform 140ms ease-out, box-shadow 140ms ease-out, filter 140ms ease-out;
+        width: 100%;
+      }
+
+      .auth-submit:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 22px 60px rgba(79, 70, 229, 0.95);
+        filter: brightness(1.05);
+      }
+
+      .auth-google {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.7);
+        background: rgba(15, 23, 42, 0.96);
+        color: var(--text-main);
+        font-size: 12px;
+        cursor: pointer;
+        width: 100%;
+        transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+      }
+
+      .auth-google:hover {
+        background: rgba(15, 23, 42, 1);
+        border-color: rgba(191, 219, 254, 0.9);
+        transform: translateY(-1px);
+      }
+
+      .auth-google span {
+        font-size: 16px;
+      }
+
+      .auth-disclaimer {
+        margin-top: 10px;
+        font-size: 10px;
+        color: var(--text-muted);
+      }
+
+      ::selection {
+        background: rgba(129, 140, 248, 0.45);
+        color: #f9fafb;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <main>
+      <section id="auth-screen" class="auth-wrapper">
+        <div class="auth-card">
+          <div class="auth-brand">
+            <div class="logo-mark">
+              <span>N</span>
+            </div>
+            <div class="auth-brand-text">
+              <span class="logo-title">NexusDesignes</span>
+              <span class="logo-subtitle">web • designs • custom</span>
+            </div>
+          </div>
+          <h1 class="auth-title">Willkommen im Client-Bereich</h1>
+          <p class="auth-subtitle">
+            Registriere dich einmalig oder melde dich wieder an, um individuelle Webseiten &amp; Designs buchen zu können.
+          </p>
+
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" data-tab="register">Registrieren</button>
+            <button type="button" class="auth-tab" data-tab="login">Anmelden</button>
+          </div>
+
+          <div class="auth-forms">
+            <form id="register-form" class="auth-form" autocomplete="off">
+              <div class="auth-row">
+                <label for="register-username" class="auth-label">Benutzername</label>
+                <input id="register-username" type="text" class="auth-input" maxlength="18" required placeholder="z.B. nexususer" />
+                <p class="auth-hint">Max. 18 Zeichen, ohne Beleidigungen.</p>
+              </div>
+              <div class="auth-row">
+                <label for="register-email" class="auth-label">E-Mail</label>
+                <input id="register-email" type="email" class="auth-input" required placeholder="du@example.com" />
+              </div>
+              <div class="auth-row">
+                <label for="register-password" class="auth-label">Passwort</label>
+                <input id="register-password" type="password" class="auth-input" required />
+                <p class="auth-hint">
+                  Mind. 8 Zeichen, 1 Großbuchstabe, 1 Zahl, 1 Sonderzeichen.
+                </p>
+              </div>
+              <div class="auth-row">
+                <label for="register-password2" class="auth-label">Passwort wiederholen</label>
+                <input id="register-password2" type="password" class="auth-input" required />
+              </div>
+              <p id="register-error" class="auth-error"></p>
+              <div class="auth-actions">
+                <button type="submit" class="auth-submit">Account erstellen &amp; weiter</button>
+                <button type="button" id="google-register" class="auth-google">
+                  <span>ⓖ</span>
+                  Mit Google registrieren / anmelden
+                </button>
+              </div>
+            </form>
+
+            <form id="login-form" class="auth-form hidden" autocomplete="off">
+              <div class="auth-row">
+                <label for="login-username" class="auth-label">Benutzername</label>
+                <input id="login-username" type="text" class="auth-input" required placeholder="Dein Benutzername" />
+              </div>
+              <div class="auth-row">
+                <label for="login-password" class="auth-label">Passwort</label>
+                <input id="login-password" type="password" class="auth-input" required />
+              </div>
+              <p id="login-error" class="auth-error"></p>
+              <div class="auth-actions">
+                <button type="submit" class="auth-submit">Anmelden &amp; weiter</button>
+                <button type="button" id="google-login" class="auth-google">
+                  <span>ⓖ</span>
+                  Mit Google anmelden
+                </button>
+              </div>
+            </form>
+          </div>
+          <p class="auth-disclaimer">
+            Deine Zugangsdaten werden lokal im Browser gespeichert. Passwörter werden NICHT an Discord gesendet.
+          </p>
+        </div>
+      </section>
+
+      <div id="site-content" class="hidden">
+        <header>
+          <div class="logo">
+            <div class="logo-mark">
+              <span>N</span>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title">NexusDesignes</span>
+              <span class="logo-subtitle">web • designs • custom</span>
+            </div>
+          </div>
+          <nav>
+            <a href="#products">Pakete</a>
+            <a href="#how">Ablauf</a>
+            <a href="#contact" class="nav-cta">
+              <span>⚡</span>
+              Kontakt</a>
+            <button type="button" id="logout-btn" class="btn-ghost">Abmelden</button>
+          </nav>
+        </header>
+
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <div class="hero-content">
+            <div class="pill">
+              <div class="pill-dot">✨</div>
+              <div class="pill-text">
+                Custom Webseiten für Creator &amp; Projekte
+                <span class="pill-badge">Soft blue &amp; pink vibes</span>
+              </div>
+            </div>
+            <h1 class="hero-title">
+              Hol dir eine <span>chillige Website</span>, die direkt auffällt.
+            </h1>
+            <p class="hero-subtitle">
+              Bei <strong>NexusDesignes</strong> bekommst du moderne, schnelle und auf dich angepasste Webseiten
+              – von cleanen Onepagern bis zu individuellen Designs für Streams, Projekte oder Businesses.
+            </p>
+            <div class="hero-actions">
+              <a href="#products" class="btn-primary">
+                <span>🛒</span>
+                Webdesign-Pakete ansehen
+              </a>
+              <a href="#contact" class="btn-ghost">
+                <span>💌</span>
+                Direkt Kontakt aufnehmen
+              </a>
+            </div>
+            <div class="hero-meta">
+              <div class="hero-meta-item">
+                <div class="hero-meta-dot"></div>
+                Fertige Website in 24–72h (je nach Paket)
+              </div>
+              <div class="hero-meta-item">
+                <span class="hero-meta-badge">Responsive • Clean • Individuell</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-gallery" aria-hidden="true">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <span class="hero-card-title">Website Preview</span>
+              <span class="hero-card-pill">Soft blue / Pink</span>
+            </div>
+            <div class="mock-server">
+              <div class="mock-server-header">
+                <div class="mock-dots">
+                  <div class="mock-dot"></div>
+                  <div class="mock-dot"></div>
+                  <div class="mock-dot"></div>
+                </div>
+                <span class="mock-server-title">nexusdesignes.dev • Live Preview</span>
+                <span class="mock-server-badge">● online</span>
+              </div>
+              <div class="mock-server-body">
+                <div class="mock-channels">
+                  <span class="mock-channel-group">Sektionen</span>
+                  <div class="mock-channel active">
+                    <span class="mock-channel-icon">◎</span>
+                    <span class="mock-channel-name">Hero mit Call-To-Action</span>
+                  </div>
+                  <div class="mock-channel">
+                    <span class="mock-channel-icon">◎</span>
+                    <span class="mock-channel-name">Über dich / Brand</span>
+                  </div>
+                  <div class="mock-channel">
+                    <span class="mock-channel-icon">◎</span>
+                    <span class="mock-channel-name">Angebote &amp; Preise</span>
+                  </div>
+
+                  <span class="mock-channel-group">Extras</span>
+                  <div class="mock-channel">
+                    <span class="mock-channel-icon">◎</span>
+                    <span class="mock-channel-name">Kontakt / Social Links</span>
+                  </div>
+                  <div class="mock-channel">
+                    <span class="mock-channel-icon">◎</span>
+                    <span class="mock-channel-name">FAQ &amp; Trust Badges</span>
+                  </div>
+                </div>
+                <div class="mock-chat">
+                  <div class="mock-message">
+                    <div class="mock-avatar">N</div>
+                    <div class="mock-message-content">
+                      <div class="mock-user">
+                        <span class="mock-username">NexusDesignes</span>
+                        <span class="mock-role">designer</span>
+                        <span class="mock-tag">heute 18:22</span>
+                      </div>
+                      <p class="mock-text">
+                        Deine Website kommt mit klarer Struktur, weichen Verläufen und Fokus auf <span>deinen Content</span>.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="mock-message">
+                    <div class="mock-avatar" style="background: linear-gradient(135deg,#38bdf8,#f472b6);">U</div>
+                    <div class="mock-message-content">
+                      <div class="mock-user">
+                        <span class="mock-username">du</span>
+                        <span class="mock-tag">heute 18:25</span>
+                      </div>
+                      <p class="mock-text">
+                        Genau das suche ich – <span>übersichtlich, modern</span> und ready zum Teilen.
+                      </p>
+                      <div class="mock-highlight">
+                        <span>✔</span>
+                        Optimiert für Handy &amp; PC
+                      </div>
+                    </div>
+                  </div>
+                  <div class="hero-card-footer">
+                    <span>ab <strong>10–15 €</strong> / einmalig</span>
+                    <span>+ individuelle Anpassungen nach Wunsch</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-floating">
+            <div class="hero-floating-title">
+              <span>WEB PACK</span>
+              <span class="hero-floating-tag">5 fertige Layouts</span>
+            </div>
+            <div class="hero-floating-line"></div>
+            <div class="hero-floating-row">
+              <span>Preis pro Website</span>
+              <span class="hero-floating-price">10–15 €</span>
+            </div>
+            <div class="hero-floating-row">
+              <span>Lieferzeit</span>
+              <span>24–72h</span>
+            </div>
+            <div class="hero-floating-row">
+              <span>Slots diesen Monat</span>
+              <span style="display:flex;align-items:center;gap:6px;">
+                <div class="hero-floating-dot"></div>
+                3 frei
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="products">
+        <div class="section-heading">
+          <div>
+            <h2 class="section-title">Wähle deine Website</h2>
+            <p class="section-subtitle">Fünf chillige Layouts zwischen 10–15 € – plus eine komplett individuelle Website.</p>
+          </div>
+        </div>
+
+        <div class="badge-row">
+          <span class="badge-accent">Soft Blue &amp; Pink Design</span>
+          <span class="badge">Optimiert für Handy &amp; PC</span>
+          <span class="badge">Einmaliger Preis – kein Abo</span>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <span class="product-tag">Creator</span>
+            <h3 class="product-name">Portfolio Light</h3>
+            <p class="product-desc">
+              Minimalistische Onepage für Designer, Artists &amp; Freelancer.
+              Mit Sektionen für Projekte, About, Kontakt &amp; Socials.
+            </p>
+            <div class="product-meta">
+              <span>Cleanes Portfolio-Layout</span>
+              <span>Highlight deiner Projekte</span>
+              <span>Ready zum Verschicken</span>
+            </div>
+            <div class="product-price-row">
+              <div class="product-price">
+                <span class="product-price-main">10 €</span>
+                <span class="product-price-note">Einmalig • Basic-Anpassung inkl.</span>
+              </div>
+              <button type="button" class="product-btn buy-btn" data-plan="Portfolio Light" data-price="10">
+                Jetzt kaufen
+                <span>→</span>
+              </button>
+            </div>
+            <div class="product-footer">
+              <span>Perfekt für Portfolio &amp; Links</span>
+              <span class="product-mini-pill">Schnell online</span>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <span class="product-tag">Streamer</span>
+            <h3 class="product-name">Creator Landing</h3>
+            <p class="product-desc">
+              Landingpage für Streamer &amp; Content Creator mit Fokus auf deine Kanäle,
+              Live-Infos und Highlights.
+            </p>
+            <div class="product-meta">
+              <span>Link-Hub für alle Plattformen</span>
+              <span>Call-To-Action Buttons</span>
+              <span>Highlight-Bereich</span>
+            </div>
+            <div class="product-price-row">
+              <div class="product-price">
+                <span class="product-price-main">12 €</span>
+                <span class="product-price-note">Einmalig • Branding-Farben inkl.</span>
+              </div>
+              <button type="button" class="product-btn buy-btn" data-plan="Creator Landing" data-price="12">
+                Jetzt kaufen
+                <span>→</span>
+              </button>
+            </div>
+            <div class="product-footer">
+              <span>Für Twitch, YouTube &amp; TikTok</span>
+              <span class="product-mini-pill">Ready to share</span>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <span class="product-tag">Business</span>
+            <h3 class="product-name">Business Onepager</h3>
+            <p class="product-desc">
+              Seriöse, aber trotzdem moderne Website für kleine Businesses, Agenturen
+              oder lokale Projekte mit Leistungen, Referenzen &amp; Kontakt.
+            </p>
+            <div class="product-meta">
+              <span>Leistungen &amp; Vorteile</span>
+              <span>Kundenstimmen / Referenzen</span>
+              <span>Kontakt &amp; Anfrage</span>
+            </div>
+            <div class="product-price-row">
+              <div class="product-price">
+                <span class="product-price-main">12 €</span>
+                <span class="product-price-note">Einmalig • Text-Feinschliff inkl.</span>
+              </div>
+              <button type="button" class="product-btn buy-btn" data-plan="Business Onepager" data-price="12">
+                Jetzt kaufen
+                <span>→</span>
+              </button>
+            </div>
+            <div class="product-footer">
+              <span>Für kleine Marken &amp; Services</span>
+              <span class="product-mini-pill">Vertrauensaufbau</span>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <span class="product-tag">Community</span>
+            <h3 class="product-name">Gaming / Community Page</h3>
+            <p class="product-desc">
+              Landingpage für Gaming-Communitys, Projekte oder Teams mit Fokus auf Infos,
+              Screenshots, Links zu Discord &amp; Socials.
+            </p>
+            <div class="product-meta">
+              <span>Hero mit Key Visual</span>
+              <span>Team / Community-Bereich</span>
+              <span>Discord / Social Buttons</span>
+            </div>
+            <div class="product-price-row">
+              <div class="product-price">
+                <span class="product-price-main">10 €</span>
+                <span class="product-price-note">Einmalig • kleine Anpassungen inkl.</span>
+              </div>
+              <button type="button" class="product-btn buy-btn" data-plan="Gaming / Community Page" data-price="10">
+                Jetzt kaufen
+                <span>→</span>
+              </button>
+            </div>
+            <div class="product-footer">
+              <span>Ideal zum Bewerben deines Projekts</span>
+              <span class="product-mini-pill">Community-Ready</span>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <span class="product-tag">Individuell</span>
+            <h3 class="product-name">Individuelle Website</h3>
+            <p class="product-desc">
+              Komplett individuell gestaltete Website nach deinem Geschmack – Farben, Aufbau,
+              Sections und Vibes werden 1:1 auf dich abgestimmt.
+            </p>
+            <div class="product-meta">
+              <span>Individuelles Konzept</span>
+              <span>Farben &amp; Style nach Wunsch</span>
+              <span>Extras nach Absprache</span>
+            </div>
+            <div class="product-price-row">
+              <div class="product-price">
+                <span class="product-price-main">15 €</span>
+                <span class="product-price-note">Einmalig • individuell für dich</span>
+              </div>
+              <button type="button" class="product-btn buy-btn" data-plan="Individuelle Website" data-price="15">
+                Jetzt kaufen
+                <span>→</span>
+              </button>
+            </div>
+            <div class="product-footer">
+              <span>Wenn du etwas Einzigartiges willst</span>
+              <span class="product-mini-pill">Maximal flexibel</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="how">
+        <div class="section-heading">
+          <div>
+            <h2 class="section-title">So läuft alles ab</h2>
+            <p class="section-subtitle">Einfach, entspannt und komplett digital – du musst nichts Technisches können.</p>
+          </div>
+        </div>
+
+        <div class="how-it-works">
+          <div class="steps">
+            <div class="step">
+              <div class="step-index">1</div>
+              <div class="step-content">
+                <div class="step-title">Du registrierst dich einmal kurz</div>
+                <p class="step-desc">
+                  Erstelle dir im Client einen Account mit Benutzername und E-Mail.
+                  Das dauert nur ein paar Sekunden und bleibt für deinen nächsten Besuch gespeichert.
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-index">2</div>
+              <div class="step-content">
+                <div class="step-title">Du wählst dein Website-Paket</div>
+                <p class="step-desc">
+                  Such dir eines der fünf Layouts aus – oder die individuelle Website.
+                  Zu jedem Paket siehst du direkt Preis, Inhalt und Einsatzgebiet.
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-index">3</div>
+              <div class="step-content">
+                <div class="step-title">Du klickst auf „Jetzt kaufen“</div>
+                <p class="step-desc">
+                  Ein Klick öffnet automatisch eine vorgefüllte Mail an mich.
+                  Dort kannst du noch deine Wünsche, Farben und Texte ergänzen.
+                </p>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="step-index">4</div>
+              <div class="step-content">
+                <div class="step-title">Ich baue deine Website &amp; wir fein-tunen</div>
+                <p class="step-desc">
+                  Ich setze dein Design um und schicke dir eine Preview.
+                  Danach gehen wir noch 1–2 Runden Feedback durch, bis alles perfekt zu dir passt.
+                </p>
+                <div class="step-note">
+                  Kleine Anpassungen nach dem Go-Live sind oft auch noch möglich – einfach kurz melden.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="contact-card" id="contact">
+            <span class="contact-label">Kontakt &amp; Anfrage</span>
+            <p class="contact-main">
+              Wenn du Fragen zu den Paketen hast oder etwas komplett Eigenes möchtest,
+              schreib mir einfach eine Mail.
+            </p>
+            <p class="contact-text">
+              Über den Button unten öffnet sich direkt eine vorgefüllte Nachricht in deinem Mail-Programm.
+              Du kannst den Text natürlich anpassen.
+            </p>
+            <div class="contact-chip-row">
+              <a
+                class="contact-chip"
+                href="mailto:info.nexusdesignes@gmail.com?subject=Frage%20zu%20NexusDesignes%20Webseite&amp;body=Hey%2C%20ich%20habe%20deine%20Website%20gesehen%20und%20h%C3%A4tte%20eine%20Frage%20zu%20den%20Webdesign-Paketen.%0A%0AWas%20ich%20ungef%C3%A4hr%20suche%3A%20%0ABesondere%20W%C3%BCnsche%3A%20%0ABudget%3A%20%0A%0ALG%20">
+                <span>📧</span>
+                Mail an mich: <strong>info.nexusdesignes@gmail.com</strong>
+              </a>
+            </div>
+            <span class="contact-badge">Antwort in der Regel innerhalb von 24h</span>
+          </aside>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="section-heading">
+          <div>
+            <h2 class="section-title">Noch Fragen?</h2>
+            <p class="section-subtitle">Ein paar schnelle Antworten – für alles andere einfach kurz schreiben.</p>
+          </div>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-item">
+            <div class="faq-q">Wie genau bezahle ich?</div>
+            <div class="faq-a">
+              In der Regel per PayPal oder Banküberweisung.
+              Die genauen Zahlungsdaten bekommst du in meiner Antwort-Mail, nachdem du auf „Jetzt kaufen“ geklickt hast.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Was ist alles im Preis drin?</div>
+            <div class="faq-a">
+              Du bekommst das komplette Design (Struktur, Farben, Layout) und alle notwendigen Dateien / Snippets,
+              damit du die Website direkt nutzen oder einbauen kannst. Kleine Text- oder Farbanpassungen sind inklusive.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Kann ich später noch etwas ändern lassen?</div>
+            <div class="faq-a">
+              Ja – eine Feedback-Runde ist immer eingeplant.
+              Wenn du danach noch mehr umstellen willst, können wir das entspannt extra besprechen.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q">Ist die Website auch auf dem Handy gut?</div>
+            <div class="faq-a">
+              Ja, alle Layouts sind auf eine angenehme Nutzung auf Handy, Tablet und Desktop ausgelegt,
+              damit deine Seite überall clean aussieht.
+            </div>
+          </div>
+        </div>
+      </section>
+
+        <footer>
+          <span>© <span id="year"></span> NexusDesignes – individuelle Webseiten.</span>
+          <div class="footer-links">
+            <a href="#top">Nach oben</a>
+            <a href="#contact">Kontakt</a>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var WEBHOOK_URL = "https://canary.discord.com/api/webhooks/1478790816804770006/AUF4-TxH4Wha2Bi3b8FdFdTPFt-6J8zgfOEfeOpdEPa_bnj_-MVbZBGDq08xD3dtKJU9";
+        var GOOGLE_CLIENT_ID = "DEIN_GOOGLE_CLIENT_ID_VON_GOOGLE";
+        var googleReady = false;
+
+        var PROFANITY_LIST = [
+          "hurensohn",
+          "huso",
+          "bastard",
+          "wichser",
+          "fotze",
+          "faggot",
+          "nigger",
+          "hitler",
+          "nazI",
+          "arschloch",
+          "idiot",
+          "mongo"
+        ];
+
+        var PASSWORD_REGEX = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+
+        function hasProfanity(username) {
+          var lower = username.toLowerCase();
+          return PROFANITY_LIST.some(function (bad) {
+            return lower.includes(bad.toLowerCase());
+          });
+        }
+
+        function showError(id, message) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = message;
+          if (message) {
+            el.classList.add("visible");
+          } else {
+            el.classList.remove("visible");
+          }
+        }
+
+        function saveUser(username, email, password, provider) {
+          var users = JSON.parse(localStorage.getItem("cd_users") || "{}");
+          users[username] = { email: email, password: password, provider: provider || "local" };
+          localStorage.setItem("cd_users", JSON.stringify(users));
+          localStorage.setItem("cd_current_user", username);
+        }
+
+        function getUser(username) {
+          var users = JSON.parse(localStorage.getItem("cd_users") || "{}");
+          return users[username] || null;
+        }
+
+        function setCurrentUser(username) {
+          localStorage.setItem("cd_current_user", username);
+        }
+
+        function getCurrentUser() {
+          return localStorage.getItem("cd_current_user");
+        }
+
+        function showSiteContent() {
+          var auth = document.getElementById("auth-screen");
+          var site = document.getElementById("site-content");
+          if (auth) auth.classList.add("hidden");
+          if (site) site.classList.remove("hidden");
+        }
+
+        function notifyDiscord(username, email, via) {
+          try {
+            fetch(WEBHOOK_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                content:
+                  "📥 Neuer Zugriff auf den NexusDesignes-Client\n" +
+                  "**User:** " + username + "\n" +
+                  "**E-Mail:** " + (email || "–") + "\n" +
+                  "**Methode:** " + via
+              })
+            }).catch(function () { });
+          } catch (e) { }
+        }
+
+        function notifyDiscordPurchase(username, plan, price) {
+          try {
+            fetch(WEBHOOK_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                content:
+                  "🛒 Neue Website-Anfrage\n" +
+                  "**User:** " + (username || "unbekannt") + "\n" +
+                  "**Paket:** " + plan + "\n" +
+                  "**Preis:** " + price + " €"
+              })
+            }).catch(function () { });
+          } catch (e) { }
+        }
+
+        function initTabs() {
+          var tabs = document.querySelectorAll(".auth-tab");
+          var registerForm = document.getElementById("register-form");
+          var loginForm = document.getElementById("login-form");
+          tabs.forEach(function (tab) {
+            tab.addEventListener("click", function () {
+              tabs.forEach(function (t) { t.classList.remove("active"); });
+              tab.classList.add("active");
+              var tabName = tab.getAttribute("data-tab");
+              if (tabName === "register") {
+                if (registerForm) registerForm.classList.remove("hidden");
+                if (loginForm) loginForm.classList.add("hidden");
+              } else {
+                if (registerForm) registerForm.classList.add("hidden");
+                if (loginForm) loginForm.classList.remove("hidden");
+              }
+              showError("register-error", "");
+              showError("login-error", "");
+            });
+          });
+        }
+
+        function initRegister() {
+          var form = document.getElementById("register-form");
+          if (!form) return;
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var username = document.getElementById("register-username").value.trim();
+            var email = document.getElementById("register-email").value.trim();
+            var pw = document.getElementById("register-password").value;
+            var pw2 = document.getElementById("register-password2").value;
+
+            if (!username || !email || !pw || !pw2) {
+              showError("register-error", "Bitte fülle alle Felder aus.");
+              return;
+            }
+
+            if (username.length > 18) {
+              showError("register-error", "Benutzername darf maximal 18 Zeichen haben.");
+              return;
+            }
+
+            if (hasProfanity(username)) {
+              showError("register-error", "Bitte wähle einen anderen Benutzernamen (keine Beleidigungen).");
+              return;
+            }
+
+            if (!PASSWORD_REGEX.test(pw)) {
+              showError("register-error", "Passwort erfüllt nicht alle Kriterien.");
+              return;
+            }
+
+            if (pw !== pw2) {
+              showError("register-error", "Die Passwörter stimmen nicht überein.");
+              return;
+            }
+
+            saveUser(username, email, pw, "local");
+            notifyDiscord(username, email, "Registrierung (E-Mail/Passwort)");
+            showError("register-error", "");
+            showSiteContent();
+          });
+        }
+
+        function initLogin() {
+          var form = document.getElementById("login-form");
+          if (!form) return;
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var username = document.getElementById("login-username").value.trim();
+            var pw = document.getElementById("login-password").value;
+            if (!username || !pw) {
+              showError("login-error", "Bitte gib Benutzername und Passwort ein.");
+              return;
+            }
+            var user = getUser(username);
+            if (!user || user.password !== pw) {
+              showError("login-error", "Benutzername oder Passwort ist falsch.");
+              return;
+            }
+            setCurrentUser(username);
+            notifyDiscord(username, user.email || "", "Login (E-Mail/Passwort)");
+            showError("login-error", "");
+            showSiteContent();
+          });
+        }
+
+        function onGoogleCredentialResponse(response) {
+          if (!response || !response.credential) return;
+          try {
+            var parts = response.credential.split(".");
+            if (parts.length < 2) return;
+            var payload = JSON.parse(atob(parts[1].replace(/-/g, "+").replace(/_/g, "/")));
+            var email = payload.email || "";
+            var fullName = payload.name || "Google User";
+            var base = (fullName || email || "google-user").split("@")[0].toLowerCase().replace(/[^a-z0-9]+/g, "");
+            var username = (base || "googleuser").slice(0, 18);
+
+            var existing = getUser(username);
+            if (!existing) {
+              saveUser(username, email, "", "google");
+            } else {
+              setCurrentUser(username);
+            }
+
+            notifyDiscord(username, email, "Login / Registrierung (Google)");
+            showSiteContent();
+          } catch (e) { }
+        }
+
+        function initGoogleAuth() {
+          if (!GOOGLE_CLIENT_ID || GOOGLE_CLIENT_ID === "DEIN_GOOGLE_CLIENT_ID_VON_GOOGLE") return;
+          if (!(window.google && window.google.accounts && window.google.accounts.id)) return;
+          try {
+            window.google.accounts.id.initialize({
+              client_id: GOOGLE_CLIENT_ID,
+              callback: onGoogleCredentialResponse
+            });
+            googleReady = true;
+          } catch (e) { }
+        }
+
+        function initGoogleButtons() {
+          var gr = document.getElementById("google-register");
+          var gl = document.getElementById("google-login");
+          function handle(kind) {
+            if (!googleReady) {
+              alert("Um den echten Google Login zu verwenden, trage zuerst deine GOOGLE_CLIENT_ID im Code ein.");
+              return;
+            }
+            try {
+              window.google.accounts.id.prompt();
+            } catch (e) { }
+          }
+          if (gr) gr.addEventListener("click", function () { handle("register"); });
+          if (gl) gl.addEventListener("click", function () { handle("login"); });
+        }
+
+        function initLogout() {
+          var btn = document.getElementById("logout-btn");
+          if (!btn) return;
+          btn.addEventListener("click", function () {
+            localStorage.removeItem("cd_current_user");
+            var auth = document.getElementById("auth-screen");
+            var site = document.getElementById("site-content");
+            if (site) site.classList.add("hidden");
+            if (auth) auth.classList.remove("hidden");
+          });
+        }
+
+        function initBuyButtons() {
+          var buttons = document.querySelectorAll(".buy-btn");
+          if (!buttons.length) return;
+          buttons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var plan = btn.getAttribute("data-plan") || "Unbekanntes Paket";
+              var price = btn.getAttribute("data-price") || "?";
+              var current = getCurrentUser();
+              var user = current ? getUser(current) : null;
+
+              notifyDiscordPurchase(current || "unbekannt", plan, price);
+
+              var subject = encodeURIComponent("Anfrage Website – " + plan);
+              var body = encodeURIComponent(
+                "Hey,\n\nich möchte die folgende Website bei dir kaufen:\n\n" +
+                "Paket: " + plan + "\n" +
+                "Preis: " + price + " €\n\n" +
+                "Mein Benutzername im Client: " + (current || "–") + "\n" +
+                "Meine E-Mail (falls vorhanden): " + (user && user.email ? user.email : "–") + "\n\n" +
+                "Wünsche / Beschreibung:\n- \n\n" +
+                "LG\n"
+              );
+
+              window.location.href = "mailto:info.nexusdesignes@gmail.com?subject=" + subject + "&body=" + body;
+            });
+          });
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+          initTabs();
+          initRegister();
+          initLogin();
+          initGoogleButtons();
+          initLogout();
+          initBuyButtons();
+          initGoogleAuth();
+
+          var current = getCurrentUser();
+          if (current && getUser(current)) {
+            showSiteContent();
+          }
+
+          var yearEl = document.getElementById("year");
+          if (yearEl) {
+            yearEl.textContent = new Date().getFullYear();
+          }
+
+          document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+            link.addEventListener("click", function (e) {
+              var targetId = this.getAttribute("href").substring(1);
+              var target = document.getElementById(targetId);
+              if (!target) return;
+              e.preventDefault();
+              window.scrollTo({
+                top: target.offsetTop - 90,
+                behavior: "smooth"
+              });
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+  </html>
+
